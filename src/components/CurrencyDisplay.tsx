@@ -2,28 +2,32 @@
 
 import React from 'react';
 import { useCurrency } from '@/contexts/CurrencyContext';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
-import { Button } from './ui/button';
-import Link from 'next/link';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Currency } from '@/types';
+
+const CURRENCIES: Currency[] = ['INR', 'USD', 'EUR'];
 
 export const CurrencyDisplay: React.FC = () => {
-  const { selectedCurrency, getCurrencyInfo } = useCurrency();
-  const currencyInfo = getCurrencyInfo(selectedCurrency);
+  const { selectedCurrency, setCurrency, getCurrencyInfo } = useCurrency();
 
   return (
-    <TooltipProvider>
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <Link href="/settings">
-            <Button variant="ghost" size="sm">
-              {currencyInfo.symbol} {currencyInfo.code}
-            </Button>
-          </Link>
-        </TooltipTrigger>
-        <TooltipContent>
-          <p>Change currency from settings</p>
-        </TooltipContent>
-      </Tooltip>
-    </TooltipProvider>
+    <Select value={selectedCurrency} onValueChange={setCurrency}>
+      <SelectTrigger aria-label="Change currency" className="h-9 w-[110px] border border-white/30 bg-transparent px-2">
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        {CURRENCIES.map((currency) => {
+          const info = getCurrencyInfo(currency);
+          return (
+            <SelectItem key={currency} value={currency}>
+              <div className="flex items-center gap-2">
+                <span className="font-medium">{info.symbol}</span>
+                <span>{info.code}</span>
+              </div>
+            </SelectItem>
+          );
+        })}
+      </SelectContent>
+    </Select>
   );
 };

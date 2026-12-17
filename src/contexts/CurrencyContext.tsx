@@ -49,8 +49,11 @@ export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   useEffect(() => {
     const fetchExchangeRates = async () => {
       try {
-        const response = await fetch('https://api.frankfurter.app/latest?from=INR');
+        // const response = await fetch('https://api.frankfurter.app/latest?from=INR');
+        const response = await fetch('https://api.frankfurter.dev/v1/latest?base=INR');
+
         const data = await response.json();
+        // console.log('Fetched exchange rates:', data.rates);
         setExchangeRates(data.rates);
       } catch (error) {
         console.error('Failed to fetch exchange rates:', error);
@@ -79,6 +82,7 @@ export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       return price;
     }
     const rate = exchangeRates[to];
+    console.log(`Converting ${price} from ${from} to ${to} with rate ${rate}`);
     if (rate) {
       return price * rate;
     }

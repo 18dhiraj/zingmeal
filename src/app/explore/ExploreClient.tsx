@@ -65,7 +65,7 @@ const ExploreClient = () => {
     if (shouldFocus && searchInputRef.current) {
       searchInputRef.current.focus();
     }
-  }, [searchParams]);
+  }, [loading, searchParams]);
 
   // Load all meals on mount
   useEffect(() => {
